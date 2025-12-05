@@ -1,0 +1,28 @@
+---
+name: Feature Request
+about: Suggest an idea or enhancement
+title: '[FEATURE] '
+labels: enhancement
+assignees: ''
+---
+
+## Description
+
+A clear description of the feature you'd like to see.
+
+## Use Case
+
+Why would this feature be useful? What problem does it solve?
+
+## Proposed Solution
+
+If you have ideas on how to implement this, describe them here.
+
+## Alternatives Considered
+
+Any alternative solutions or features you've considered.
+
+## Additional Context
+
+Any other relevant information or screenshots.
+

@@ -1,0 +1,35 @@
+# SOPS configuration
+# Update these keys with your actual age/GPG keys
+keys:
+  # User age keys (generate with: age-keygen)
+  - &user_dodo age1xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+
+  # Host keys (convert SSH host key: ssh-to-age < /etc/ssh/ssh_host_ed25519_key.pub)
+  - &host_desktop age1xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+  - &host_laptop age1xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+  - &host_server age1xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+
+creation_rules:
+  # Secrets accessible by all hosts
+  - path_regex: secrets/secrets\.yaml$
+    key_groups:
+      - age:
+          - *user_dodo
+          - *host_desktop
+          - *host_laptop
+          - *host_server
+
+  # Desktop-specific secrets
+  - path_regex: secrets/desktop\.yaml$
+    key_groups:
+      - age:
+          - *user_dodo
+          - *host_desktop
+
+  # Server-specific secrets
+  - path_regex: secrets/server\.yaml$
+    key_groups:
+      - age:
+          - *user_dodo
+          - *host_server
+
